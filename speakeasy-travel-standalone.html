@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeakEasy Travel - Break Language Barriers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       SpeakEasy Travel - Complete Stylesheet
+       Uber + MakeMyTrip Inspired Design
+       ============================================= */
+    :root {
+      --uber-black: #000000;
+      --uber-dark: #1a1a2e;
+      --uber-green: #00a651;
+      --uber-green-hover: #008f45;
+      --uber-light: #f6f6f6;
+      --uber-white: #ffffff;
+      --uber-gray: #545454;
+      --uber-light-gray: #e2e2e2;
+      --uber-bg: #f5f5f5;
+      --mmt-green: #00a651;
+      --mmt-orange: #ff6f00;
+      --mmt-blue: #2874f0;
+      --accent: #00a651;
+      --accent-light: #e8f5e9;
+      --danger: #ff3b30;
+      --warning: #ff9500;
+      --info: #007aff;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+      --shadow-lg: 0 8px 30px rgba(0,0,0,0.16);
+      --shadow-xl: 0 20px 60px rgba(0,0,0,0.2);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--uber-bg);
+      color: #1a1a1a;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .app { min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* NAVBAR */
+    .navbar {
+      background: var(--uber-black);
+      color: white;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    .navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .nav-brand:hover { opacity: 0.9; }
+    .nav-logo { font-size: 28px; line-height: 1; }
+    .nav-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #00a651, #00d4a0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #ccc;
+    }
+    .nav-languages { display: flex; gap: 4px; flex-wrap: wrap; }
+    .lang-badge-sm {
+      font-size: 10px;
+      background: rgba(0, 166, 81, 0.2);
+      color: #00a651;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .logout-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .logout-btn:hover { background: rgba(255,255,255,0.2); }
+    .main-content {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* LOGIN PAGE */
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #0d1b2a 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      width: 100%;
+      max-width: 100vw;
+    }
+    .login-bg-animation { position: absolute; inset: 0; pointer-events: none; }
+    .floating-icon {
+      position: absolute;
+      font-size: 40px;
+      opacity: 0.15;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+    .login-container { max-width: 900px; width: 100%; position: relative; z-index: 1; }
+    .login-header { text-align: center; margin-bottom: 40px; }
+    .logo-container { display: inline-block; margin-bottom: 16px; }
+    .logo-icon { font-size: 72px; display: block; animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .app-title {
+      font-size: 48px;
+      font-weight: 900;
+      color: white;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #00a651, #00d4a0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .app-tagline { font-size: 20px; color: rgba(255,255,255,0.7); font-weight: 300; margin-bottom: 16px; }
+    .app-quote { font-size: 13px; color: rgba(255,255,255,0.4); font-style: italic; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+    .role-title { font-size: 18px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 20px; font-weight: 400; }
+    .role-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+    .role-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      color: white;
+      font-family: var(--font);
+      width: 100%;
+    }
+    .role-card:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(0, 166, 81, 0.3);
+      transform: translateY(-2px);
+    }
+    .role-card.selected { border-color: var(--uber-green); background: rgba(0, 166, 81, 0.1); }
+    .role-icon { font-size: 32px; }
+    .role-name { font-size: 20px; font-weight: 700; color: white; }
+    .role-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.4; }
+    .role-features { list-style: none; padding: 0; margin: 4px 0; }
+    .role-features li {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      padding: 2px 0;
+      padding-left: 16px;
+      position: relative;
+    }
+    .role-features li::before { content: '✓'; position: absolute; left: 0; color: var(--uber-green); }
+    .role-select-hint { font-size: 12px; color: var(--uber-green); font-weight: 600; opacity: 0; transition: var(--transition); }
+    .role-card:hover .role-select-hint { opacity: 1; }
+    .name-form {
+      max-width: 400px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+    .selected-role-display {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .selected-role-icon { font-size: 28px; }
+    .selected-role-name { font-size: 18px; font-weight: 600; color: white; flex: 1; }
+    .change-role-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.5);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font);
+    }
+    .change-role-btn:hover { border-color: rgba(255,255,255,0.4); color: white; }
+    .input-group { margin-bottom: 20px; }
+    .input-group label { display: block; font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 8px; font-weight: 500; }
+    .input-group input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      background: rgba(255,255,255,0.05);
+      color: white;
+      outline: none;
+      transition: var(--transition);
+      font-family: var(--font);
+    }
+    .input-group input:focus { border-color: var(--uber-green); background: rgba(255,255,255,0.08); }
+    .input-group input::placeholder { color: rgba(255,255,255,0.3); }
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--uber-green);
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font);
+    }
+    .submit-btn:hover:not(.disabled) {
+      background: var(--uber-green-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 166, 81, 0.3);
+    }
+    .submit-btn.disabled { opacity: 0.4; cursor: not-allowed; }
+    .login-footer { text-align: center; margin-top: 32px; color: rgba(255,255,255,0.3); font-size: 12px; }
+
+    /* LANGUAGE SELECTOR */
+    .page-container { display: flex; align-items: flex-start; justify-content: center; padding-top: 40px; }
+    .language-card {
+      max-width: 700px;
+      width: 100%;
+      background: white;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      padding: 40px;
+    }
+    .language-header { text-align: center; margin-bottom: 32px; }
+    .language-icon { font-size: 48px; display: block; margin-bottom: 16px; }
+    .language-title { font-size: 28px; font-weight: 800; color: #1a1a1a; margin-bottom: 8px; }
+    .language-subtitle { font-size: 16px; font-weight: 600; color: #333; margin-bottom: 8px; }
+    .language-desc { font-size: 14px; color: #666; line-height: 1.5; }
+    .language-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .lang-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 14px 10px;
+      border: 2px solid #e2e2e2;
+      border-radius: var(--radius-md);
+      background: white;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      font-family: var(--font);
+      font-size: 14px;
+      color: #333;
+    }
+    .lang-option:hover { border-color: var(--uber-green); background: var(--accent-light); transform: translateY(-1px); }
+    .lang-option.selected { border-color: var(--uber-green); background: var(--accent-light); box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.15); }
+    .lang-native { font-size: 18px; font-weight: 600; color: #1a1a1a; }
+    .lang-name { font-size: 12px; color: #666; }
+    .lang-check {
+      position: absolute; top: 6px; right: 6px; width: 20px; height: 20px;
+      background: var(--uber-green); color: white; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+    }
+    .selected-languages-preview {
+      padding: 12px 16px; background: var(--accent-light); border-radius: var(--radius-sm);
+      margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    }
+    .selected-label { font-size: 13px; font-weight: 600; color: #333; }
+    .selected-lang-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--uber-green); color: white; padding: 4px 10px;
+      border-radius: 20px; font-size: 12px; font-weight: 500;
+    }
+    .remove-lang {
+      background: transparent; border: none; color: white; cursor: pointer;
+      font-size: 16px; line-height: 1; padding: 0; opacity: 0.8;
+    }
+    .remove-lang:hover { opacity: 1; }
+    .continue-btn {
+      width: 100%; padding: 16px; background: var(--uber-black); color: white;
+      border: none; border-radius: var(--radius-sm); font-size: 16px;
+      font-weight: 600; cursor: pointer; transition: var(--transition); font-family: var(--font);
+    }
+    .continue-btn:hover:not(.disabled) { background: #333; transform: translateY(-1px); }
+    .continue-btn.disabled { opacity: 0.3; cursor: not-allowed; }
+    .hint-text { text-align: center; font-size: 13px; color: #999; margin-top: 12px; }
+
+    /* CUSTOMER DASHBOARD */
+    .dashboard-page { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .welcome-section { margin-bottom: 32px; }
+    .welcome-title { font-size: 32px; font-weight: 800; color: #1a1a1a; margin-bottom: 8px; }
+    .welcome-emoji { display: inline-block; animation: wave 2s ease-in-out infinite; }
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(15deg); }
+    }
+    .welcome-subtitle { font-size: 15px; color: #666; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .language-count-badge { background: var(--accent-light); color: var(--uber-green); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .action-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+    .action-card { border-radius: var(--radius-xl); overflow: hidden; cursor: pointer; transition: var(--transition); box-shadow: var(--shadow-md); position: relative; }
+    .action-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); }
+    .hotel-card { background: linear-gradient(135deg, #00a651, #00c478); }
+    .ride-card { background: linear-gradient(135deg, #1a1a2e, #2d2d5e); }
+    .action-card-bg { padding: 32px 24px 0; text-align: center; }
+    .action-card-icon { font-size: 64px; display: block; line-height: 1; }
+    .action-card-content { padding: 20px 24px 24px; color: white; }
+    .action-card-content h2 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .action-card-content p { font-size: 14px; opacity: 0.85; margin-bottom: 12px; }
+    .action-card-features { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+    .action-card-features span { font-size: 13px; opacity: 0.75; }
+    .action-card-btn { display: inline-block; padding: 10px 24px; background: rgba(255,255,255,0.2); border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; transition: var(--transition); }
+    .action-card:hover .action-card-btn { background: rgba(255,255,255,0.3); }
+    .recent-bookings { margin-bottom: 24px; }
+    .section-title { font-size: 20px; font-weight: 700; color: #1a1a1a; margin-bottom: 16px; }
+    .bookings-list { display: flex; flex-direction: column; gap: 10px; }
+    .booking-history-card { display: flex; align-items: center; gap: 16px; padding: 16px; background: white; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); transition: var(--transition); }
+    .booking-history-card:hover { box-shadow: var(--shadow-md); }
+    .booking-history-icon {
+      font-size: 32px; width: 52px; height: 52px; display: flex;
+      align-items: center; justify-content: center; background: var(--accent-light); border-radius: var(--radius-sm);
+    }
+    .booking-history-details { flex: 1; }
+    .booking-history-details h3 { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+    .booking-history-date { font-size: 13px; color: #888; }
+    .booking-languages { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+    .match-label { font-size: 12px; color: #666; }
+    .matched-lang-tag { font-size: 11px; background: var(--accent-light); color: var(--uber-green); padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+    .booking-history-price { font-size: 18px; font-weight: 700; color: var(--uber-green); white-space: nowrap; }
+    .language-info-banner { display: flex; gap: 16px; padding: 20px; background: white; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border-left: 4px solid var(--uber-green); }
+    .banner-icon { font-size: 28px; flex-shrink: 0; }
+    .banner-content h3 { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; }
+    .banner-content p { font-size: 13px; color: #666; line-height: 1.5; }
+
+    /* BOOKING PAGES */
+    .booking-page { animation: fadeIn 0.3s ease; }
+    .booking-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .booking-header h1 { font-size: 24px; font-weight: 700; color: #1a1a1a; }
+    .back-btn {
+      padding: 10px 16px; background: white; border: 1px solid #ddd; border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 500; cursor: pointer; transition: var(--transition);
+      font-family: var(--font); color: #333; white-space: nowrap;
+    }
+    .back-btn:hover { background: #f5f5f5; border-color: #ccc; }
+    .booking-controls { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .filter-group { display: flex; flex-direction: column; gap: 4px; }
+    .filter-group label { font-size: 12px; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+    .filter-group select {
+      padding: 10px 14px; border: 2px solid #e2e2e2; border-radius: var(--radius-sm);
+      font-size: 14px; background: white; color: #333; cursor: pointer;
+      transition: var(--transition); font-family: var(--font); min-width: 160px;
+    }
+    .filter-group select:focus { border-color: var(--uber-green); outline: none; }
+    .results-info {
+      font-size: 14px; color: #666; margin-bottom: 20px;
+      padding: 12px 16px; background: white; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);
+    }
+    .your-langs { color: var(--uber-green); font-weight: 500; }
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+    .result-card { background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); cursor: pointer; transition: var(--transition); }
+    .result-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .result-card-image { height: 180px; background-size: cover; background-position: center; position: relative; }
+    .match-badge {
+      position: absolute; top: 12px; left: 12px; background: var(--uber-green);
+      color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    }
+    .price-badge {
+      position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,0.8);
+      color: white; padding: 6px 12px; border-radius: var(--radius-sm);
+      font-size: 16px; font-weight: 700;
+    }
+    .price-badge span { font-size: 11px; font-weight: 400; opacity: 0.8; }
+    .result-card-body { padding: 16px; }
+    .result-card-body h3 { font-size: 17px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+    .result-location { font-size: 13px; color: #666; margin-bottom: 6px; }
+    .result-rating { font-size: 14px; color: #333; margin-bottom: 8px; }
+    .review-count { font-size: 12px; color: #888; }
+    .result-languages { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+    .result-lang { font-size: 11px; padding: 3px 8px; background: #f0f0f0; border-radius: 4px; color: #666; }
+    .result-lang.active { background: var(--accent-light); color: var(--uber-green); font-weight: 600; }
+    .match-indicator { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--uber-green); font-weight: 500; }
+    .match-dot { width: 8px; height: 8px; background: var(--uber-green); border-radius: 50%; animation: pulse 1.5s ease-in-out infinite; }
+
+    /* UBER MAP */
+    .uber-map-placeholder {
+      background: linear-gradient(135deg, #1a1a2e, #2d2d5e); border-radius: var(--radius-lg);
+      padding: 40px; text-align: center; margin-bottom: 20px; position: relative; overflow: hidden;
+    }
+    .uber-map-placeholder::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(0,166,81,0.1) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(0,166,81,0.05) 0%, transparent 50%);
+    }
+    .map-content { position: relative; z-index: 1; }
+    .map-icon { font-size: 48px; display: block; margin-bottom: 12px; }
+    .map-content p { font-size: 18px; font-weight: 600; color: white; margin-bottom: 4px; }
+    .map-subtext { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+    /* DRIVER LIST */
+    .driver-list { display: flex; flex-direction: column; gap: 12px; }
+    .driver-card { display: flex; align-items: center; gap: 16px; padding: 16px; background: white; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); cursor: pointer; transition: var(--transition); }
+    .driver-card:hover { transform: translateX(4px); box-shadow: var(--shadow-md); }
+    .driver-card-left { position: relative; flex-shrink: 0; }
+    .driver-photo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #eee; }
+    .availability-dot { position: absolute; bottom: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; background: #ccc; }
+    .availability-dot.available { background: var(--uber-green); }
+    .driver-card-center { flex: 1; min-width: 0; }
+    .driver-card-center h3 { font-size: 16px; font-weight: 700; color: #1a1a1a; }
+    .driver-vehicle { font-size: 13px; color: #666; }
+    .driver-rating { font-size: 12px; color: #888; margin-bottom: 6px; }
+    .driver-languages { display: flex; flex-wrap: wrap; gap: 4px; }
+    .driver-lang { font-size: 10px; padding: 2px 6px; background: #f0f0f0; border-radius: 4px; color: #666; }
+    .driver-lang.active { background: var(--accent-light); color: var(--uber-green); font-weight: 600; }
+    .driver-card-right { text-align: right; flex-shrink: 0; }
+    .driver-price { font-size: 20px; font-weight: 800; color: #1a1a1a; }
+    .driver-price-unit { font-size: 11px; color: #888; margin-bottom: 8px; }
+    .driver-match { font-size: 13px; font-weight: 700; color: var(--uber-green); background: var(--accent-light); padding: 4px 10px; border-radius: 20px; display: inline-block; }
+
+    /* DETAIL PAGES */
+    .booking-detail-page { animation: fadeIn 0.3s ease; }
+    .hotel-detail-card, .driver-detail-card { background: white; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg); margin-top: 16px; }
+    .hotel-detail-image { height: 300px; background-size: cover; background-position: center; position: relative; }
+    .hotel-detail-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 32px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white;
+    }
+    .hotel-detail-overlay h1 { font-size: 28px; font-weight: 800; }
+    .hotel-detail-location { font-size: 15px; opacity: 0.8; }
+    .driver-detail-header { display: flex; align-items: center; gap: 20px; padding: 32px; background: linear-gradient(135deg, var(--uber-dark), #2d2d5e); color: white; }
+    .driver-detail-photo { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,0.3); }
+    .driver-detail-info h1 { font-size: 24px; font-weight: 700; }
+    .driver-detail-vehicle { font-size: 15px; opacity: 0.8; }
+    .driver-detail-plate { font-size: 13px; opacity: 0.6; }
+    .hotel-detail-body, .driver-detail-body { padding: 32px; }
+    .detail-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      padding: 20px; background: var(--uber-bg); border-radius: var(--radius-md);
+      margin: 0 32px 24px; margin-top: -20px; position: relative; z-index: 1;
+    }
+    .stat { text-align: center; }
+    .stat-value { display: block; font-size: 22px; font-weight: 800; color: #1a1a1a; }
+    .stat-label { display: block; font-size: 12px; color: #888; margin-top: 2px; }
+    .detail-section { margin: 0 32px 24px; }
+    .detail-section h3 { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 10px; }
+    .detail-languages { display: flex; flex-wrap: wrap; gap: 8px; }
+    .detail-lang-tag { padding: 6px 14px; border-radius: 20px; font-size: 13px; background: #f0f0f0; color: #666; }
+    .detail-lang-tag.match { background: var(--accent-light); color: var(--uber-green); font-weight: 600; }
+    .amenities-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .amenity-tag { padding: 6px 12px; background: var(--uber-bg); border-radius: var(--radius-sm); font-size: 12px; color: #555; }
+    .room-types { display: flex; gap: 8px; flex-wrap: wrap; }
+    .room-type { padding: 8px 16px; border: 1px solid #ddd; border-radius: var(--radius-sm); font-size: 13px; color: #555; }
+    .match-points { display: flex; flex-direction: column; gap: 6px; }
+    .match-points p { font-size: 14px; color: #444; }
+    .book-now-btn {
+      display: block; width: calc(100% - 64px); margin: 0 auto 32px;
+      padding: 16px; background: var(--uber-green); color: white; border: none;
+      border-radius: var(--radius-sm); font-size: 18px; font-weight: 700;
+      cursor: pointer; transition: var(--transition); font-family: var(--font);
+    }
+    .book-now-btn:hover { background: var(--uber-green-hover); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0, 166, 81, 0.3); }
+    .book-now-btn.uber-style { background: var(--uber-black); }
+    .book-now-btn.uber-style:hover { background: #333; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+
+    /* CONFIRMATION */
+    .confirmation-page { display: flex; align-items: center; justify-content: center; padding: 40px 0; position: relative; }
+    .confetti-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .confetti-piece { position: absolute; top: -10px; width: 10px; height: 10px; border-radius: 2px; animation: confettiFall linear infinite; }
+    @keyframes confettiFall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .confirmation-card { max-width: 600px; width: 100%; background: white; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); padding: 40px; text-align: center; position: relative; z-index: 1; animation: fadeIn 0.5s ease; }
+    .confirmation-success { margin-bottom: 20px; }
+    .success-icon { display: inline-flex; width: 72px; height: 72px; background: var(--accent-light); border-radius: 50%; align-items: center; justify-content: center; font-size: 36px; animation: scaleIn 0.5s ease; }
+    @keyframes scaleIn { 0% { transform: scale(0); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+    .confirmation-title { font-size: 28px; font-weight: 800; color: var(--uber-green); margin-bottom: 8px; }
+    .confirmation-subtitle { font-size: 15px; color: #666; margin-bottom: 28px; }
+    .confirmation-details { background: var(--uber-bg); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 20px; }
+    .confirmation-image { height: 160px; background-size: cover; background-position: center; }
+    .confirmation-info { padding: 16px; text-align: left; }
+    .confirmation-info h2 { font-size: 18px; font-weight: 700; color: #1a1a1a; }
+    .confirmation-info p { font-size: 14px; color: #666; }
+    .confirmation-price { font-size: 24px; font-weight: 800; color: var(--uber-green); margin-top: 4px; }
+    .confirmation-price span { font-size: 14px; font-weight: 500; color: #888; }
+    .confirmation-driver { display: flex; align-items: center; gap: 16px; padding: 20px; }
+    .confirmation-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+    .confirmation-language-match { margin-bottom: 20px; padding: 20px; background: var(--accent-light); border-radius: var(--radius-md); }
+    .confirmation-language-match h3 { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 12px; }
+    .match-result { text-align: center; }
+    .match-score-big { margin-bottom: 8px; }
+    .match-score-value { display: block; font-size: 36px; font-weight: 900; color: var(--uber-green); }
+    .match-score-label { font-size: 12px; color: #666; }
+    .match-description { font-size: 14px; color: #444; line-height: 1.5; }
+    .match-description.muted { color: #888; }
+    .confirmation-next-steps { margin-bottom: 24px; text-align: left; }
+    .confirmation-next-steps h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; color: #1a1a1a; }
+    .confirmation-next-steps ul { list-style: none; padding: 0; }
+    .confirmation-next-steps li { padding: 4px 0; font-size: 13px; color: #555; }
+    .confirmation-actions { display: flex; gap: 12px; }
+    .primary-btn, .secondary-btn { flex: 1; padding: 14px; border: none; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; transition: var(--transition); font-family: var(--font); }
+    .primary-btn { background: var(--uber-green); color: white; }
+    .primary-btn:hover { background: var(--uber-green-hover); }
+    .secondary-btn { background: #f0f0f0; color: #333; }
+    .secondary-btn:hover { background: #e2e2e2; }
+
+    /* PROVIDER DASHBOARD */
+    .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .dashboard-card { background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; transition: var(--transition); }
+    .dashboard-card:hover { box-shadow: var(--shadow-md); }
+    .card-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #f0f0f0; }
+    .card-header h2 { font-size: 16px; font-weight: 700; color: #1a1a1a; }
+    .card-body { padding: 20px; }
+    .card-desc { font-size: 13px; color: #666; margin-bottom: 12px; line-height: 1.5; }
+    .edit-btn { padding: 6px 14px; background: var(--uber-green); color: white; border: none; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; cursor: pointer; transition: var(--transition); font-family: var(--font); }
+    .edit-btn:hover { background: var(--uber-green-hover); }
+    .provider-lang-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .provider-lang-tag { padding: 4px 12px; background: var(--accent-light); color: var(--uber-green); border-radius: 20px; font-size: 13px; font-weight: 500; }
+    .no-langs-msg { font-size: 13px; color: #999; font-style: italic; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat-item { text-align: center; padding: 12px; }
+    .stat-number { display: block; font-size: 24px; font-weight: 800; color: #1a1a1a; }
+    .stat-desc { font-size: 12px; color: #888; }
+    .empty-state { text-align: center; padding: 24px; }
+    .empty-icon { font-size: 40px; display: block; margin-bottom: 8px; }
+    .empty-state p { font-size: 13px; color: #666; }
+    .bookings-table { display: flex; flex-direction: column; gap: 8px; }
+    .booking-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--uber-bg); border-radius: var(--radius-sm); }
+    .booking-row-info { display: flex; align-items: center; gap: 8px; }
+    .booking-row-name { font-size: 14px; font-weight: 600; color: #333; }
+    .booking-row-match { font-size: 11px; background: var(--accent-light); color: var(--uber-green); padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+    .booking-row-price { font-size: 16px; font-weight: 700; color: #1a1a1a; }
+    .tips-list { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .tip-item { display: flex; align-items: flex-start; gap: 12px; }
+    .tip-icon { font-size: 20px; flex-shrink: 0; }
+    .tip-item p { font-size: 13px; color: #555; line-height: 1.4; }
+
+    /* MANAGER DASHBOARD */
+    .coverage-list { padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .coverage-item { display: flex; flex-direction: column; gap: 4px; }
+    .coverage-header { display: flex; justify-content: space-between; align-items: center; }
+    .coverage-lang { font-size: 13px; font-weight: 600; color: #333; }
+    .coverage-count { font-size: 11px; color: #888; }
+    .coverage-bar-bg { height: 6px; background: #f0f0f0; border-radius: 3px; overflow: hidden; }
+    .coverage-bar-fill { height: 100%; background: linear-gradient(90deg, var(--uber-green), #00d4a0); border-radius: 3px; transition: width 0.5s ease; }
+    .insights-list { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .insight-item { display: flex; align-items: flex-start; gap: 10px; }
+    .insight-icon { font-size: 16px; flex-shrink: 0; }
+    .insight-item div { font-size: 13px; color: #555; }
+    .insight-item strong { color: #333; }
+    .teams-section { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .team-card { margin-bottom: 0; }
+    .team-count { font-size: 12px; color: #888; }
+    .team-members { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .team-member-card { padding: 12px; background: var(--uber-bg); border-radius: var(--radius-sm); }
+    .team-member-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .team-member-header h3 { font-size: 13px; font-weight: 600; color: #333; }
+    .member-count { font-size: 11px; color: #888; }
+    .team-member-languages { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+    .team-lang-tag { font-size: 11px; padding: 2px 8px; background: white; border: 1px solid #ddd; border-radius: 4px; color: #555; }
+    .edit-member-btn { padding: 4px 12px; background: transparent; border: 1px solid var(--uber-green); color: var(--uber-green); border-radius: var(--radius-sm); font-size: 12px; font-weight: 500; cursor: pointer; transition: var(--transition); font-family: var(--font); }
+    .edit-member-btn:hover { background: var(--accent-light); }
+    .achievements-card { margin-bottom: 24px; }
+    .achievement-content { padding: 20px; display: flex; gap: 24px; align-items: center; }
+    .score-circle { text-align: center; flex-shrink: 0; width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--uber-green), #00d4a0); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; }
+    .score-number { font-size: 26px; font-weight: 900; }
+    .score-label { font-size: 11px; opacity: 0.8; }
+    .achievement-details { flex: 1; }
+    .achievement-details p { font-size: 13px; color: #555; margin-bottom: 6px; }
+    .target-progress { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+    .target-dot { font-size: 10px; padding: 3px 6px; background: #f0f0f0; border-radius: 4px; color: #999; }
+    .target-dot.covered { background: var(--accent-light); color: var(--uber-green); font-weight: 600; }
+
+    /* MODAL */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 24px; animation: fadeIn 0.2s ease; }
+    .modal { max-width: 600px; width: 100%; background: white; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); padding: 32px; max-height: 90vh; overflow-y: auto; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .modal-header h2 { font-size: 20px; font-weight: 700; color: #1a1a1a; }
+    .modal-close { width: 32px; height: 32px; background: #f0f0f0; border: none; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+    .modal-close:hover { background: #e2e2e2; }
+    .modal-desc { font-size: 14px; color: #666; margin-bottom: 20px; }
+    .language-grid-editor { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-bottom: 20px; }
+    .modal-actions { display: flex; gap: 12px; justify-content: flex-end; }
+    .save-btn, .cancel-btn { padding: 12px 24px; border: none; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; cursor: pointer; transition: var(--transition); font-family: var(--font); }
+    .save-btn { background: var(--uber-green); color: white; }
+    .save-btn:hover:not(.disabled) { background: var(--uber-green-hover); }
+    .save-btn.disabled { opacity: 0.4; cursor: not-allowed; }
+    .cancel-btn { background: #f0f0f0; color: #333; }
+    .cancel-btn:hover { background: #e2e2e2; }
+
+    /* NO RESULTS */
+    .no-results { text-align: center; padding: 60px 20px; background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+    .no-results-icon { font-size: 48px; display: block; margin-bottom: 12px; }
+    .no-results h3 { font-size: 18px; font-weight: 700; color: #333; margin-bottom: 6px; }
+    .no-results p { font-size: 14px; color: #888; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .role-grid { grid-template-columns: 1fr; }
+      .action-cards { grid-template-columns: 1fr; }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .teams-section { grid-template-columns: 1fr; }
+      .results-grid { grid-template-columns: 1fr; }
+      .detail-stats { grid-template-columns: 1fr; margin: 16px; margin-top: -16px; }
+      .detail-section { margin: 0 16px 16px; }
+      .book-now-btn { width: calc(100% - 32px); }
+      .app-title { font-size: 32px; }
+      .navbar-inner { height: 56px; }
+      .nav-title { font-size: 16px; }
+      .nav-user { display: none; }
+      .main-content { padding: 16px; }
+      .language-card { padding: 24px; }
+      .modal { padding: 24px; }
+      .achievement-content { flex-direction: column; text-align: center; }
+      .confirmation-actions { flex-direction: column; }
+      .driver-detail-header { flex-direction: column; text-align: center; padding: 24px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .language-grid { grid-template-columns: repeat(2, 1fr); }
+      .language-grid-editor { grid-template-columns: repeat(2, 1fr); }
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f0f0f0; }
+    ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #999; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    // =============================================
+    // DATA: Languages, Hotels, Drivers, Teams
+    // =============================================
+    const AVAILABLE_LANGUAGES = [
+      { code: 'te', name: 'Telugu', nativeName: 'తెలుగు' },
+      { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी' },
+      { code: 'en', name: 'English', nativeName: 'English' },
+      { code: 'ta', name: 'Tamil', nativeName: 'தமிழ்' },
+      { code: 'kn', name: 'Kannada', nativeName: 'ಕನ್ನಡ' },
+      { code: 'ml', name: 'Malayalam', nativeName: 'മലയാളം' },
+      { code: 'ur', name: 'Urdu', nativeName: 'اردو' },
+      { code: 'bn', name: 'Bengali', nativeName: 'বাংলা' },
+      { code: 'mr', name: 'Marathi', nativeName: 'मराठी' },
+      { code: 'gu', name: 'Gujarati', nativeName: 'ગુજરાતી' },
+      { code: 'or', name: 'Odia', nativeName: 'ଓଡ଼ିଆ' }
+    ];
+
+    const HOTELS = [
+      { id: 1, name: 'Grand Palace Hotel', location: 'Vijayawada', price: 3500, rating: 4.5, reviews: 234, image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=300&fit=crop', staffLanguages: ['te', 'en', 'hi'], amenities: ['Pool', 'Spa', 'Restaurant', 'Free WiFi', 'Gym'], rooms: ['Deluxe', 'Suite', 'Standard'], type: 'hotel' },
+      { id: 2, name: 'Coastal Beach Resort', location: 'Visakhapatnam', price: 4200, rating: 4.7, reviews: 189, image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&h=300&fit=crop', staffLanguages: ['te', 'en'], amenities: ['Beach Access', 'Pool', 'Restaurant', 'Bar', 'Water Sports'], rooms: ['Beach Villa', 'Premium', 'Standard'], type: 'hotel' },
+      { id: 3, name: 'City Center Inn', location: 'Hyderabad', price: 2800, rating: 4.2, reviews: 456, image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=400&h=300&fit=crop', staffLanguages: ['te', 'hi', 'en', 'ur'], amenities: ['Restaurant', 'Free WiFi', 'Business Center', 'Parking'], rooms: ['Executive', 'Standard', 'Economy'], type: 'hotel' },
+      { id: 4, name: 'Tech Park Hotel', location: 'Bengaluru', price: 5500, rating: 4.6, reviews: 312, image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=400&h=300&fit=crop', staffLanguages: ['kn', 'en', 'hi', 'ta'], amenities: ['Pool', 'Gym', 'Restaurant', 'Co-working', 'Free WiFi'], rooms: ['Business Suite', 'Deluxe', 'Standard'], type: 'hotel' },
+      { id: 5, name: 'Heritage Haveli', location: 'Hyderabad', price: 3200, rating: 4.4, reviews: 167, image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&h=300&fit=crop', staffLanguages: ['ur', 'hi', 'te', 'en'], amenities: ['Restaurant', 'Heritage Tour', 'Free WiFi', 'Parking'], rooms: ['Royal Suite', 'Heritage', 'Standard'], type: 'hotel' },
+      { id: 6, name: 'Marina Bay Hotel', location: 'Chennai', price: 3800, rating: 4.3, reviews: 278, image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&h=300&fit=crop', staffLanguages: ['ta', 'en', 'te'], amenities: ['Beach View', 'Restaurant', 'Pool', 'Free WiFi'], rooms: ['Sea Facing', 'Deluxe', 'Standard'], type: 'hotel' },
+      { id: 7, name: 'Lakeside Retreat', location: 'Bengaluru', price: 4800, rating: 4.8, reviews: 145, image: 'https://images.unsplash.com/photo-1568084680786-a84f91d1153c?w=400&h=300&fit=crop', staffLanguages: ['kn', 'en', 'ml', 'hi'], amenities: ['Lake View', 'Spa', 'Restaurant', 'Yoga', 'Pool'], rooms: ['Lake Suite', 'Premium', 'Standard'], type: 'hotel' },
+      { id: 8, name: 'Metro Lodge', location: 'Mumbai', price: 2500, rating: 3.9, reviews: 523, image: 'https://images.unsplash.com/photo-1590490359683-658d3d23f972?w=400&h=300&fit=crop', staffLanguages: ['mr', 'hi', 'en', 'gu'], amenities: ['Restaurant', 'Free WiFi', 'Parking'], rooms: ['Standard', 'Economy'], type: 'hotel' }
+    ];
+
+    const DRIVERS = [
+      { id: 1, name: 'Rajesh Kumar', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop', vehicle: 'Toyota Innova', vehicleType: 'SUV', plateNumber: 'AP 16 XY 1234', price: 2000, priceUnit: 'per day', rating: 4.6, rides: 1234, languages: ['te', 'en', 'hi'], available: true, location: 'Vijayawada', type: 'driver' },
+      { id: 2, name: 'Priya Sharma', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop', vehicle: 'Honda City', vehicleType: 'Sedan', plateNumber: 'AP 13 AB 5678', price: 1500, priceUnit: 'per day', rating: 4.8, rides: 2341, languages: ['te', 'en'], available: true, location: 'Visakhapatnam', type: 'driver' },
+      { id: 3, name: 'Mohammed Ali', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop', vehicle: 'Hyundai Creta', vehicleType: 'Compact SUV', plateNumber: 'TS 07 CD 9012', price: 1800, priceUnit: 'per day', rating: 4.5, rides: 1876, languages: ['ur', 'hi', 'te', 'en'], available: true, location: 'Hyderabad', type: 'driver' },
+      { id: 4, name: 'Suresh Reddy', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop', vehicle: 'Mahindra XUV700', vehicleType: 'SUV', plateNumber: 'KA 05 EF 3456', price: 2500, priceUnit: 'per day', rating: 4.7, rides: 3421, languages: ['te', 'kn', 'en', 'hi'], available: true, location: 'Bengaluru', type: 'driver' },
+      { id: 5, name: 'Ananya Gupta', photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop', vehicle: 'Maruti Swift', vehicleType: 'Hatchback', plateNumber: 'TN 01 GH 7890', price: 1200, priceUnit: 'per day', rating: 4.4, rides: 2156, languages: ['ta', 'en', 'te'], available: true, location: 'Chennai', type: 'driver' },
+      { id: 6, name: 'Vikram Patil', photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop', vehicle: 'Toyota Camry', vehicleType: 'Luxury Sedan', plateNumber: 'MH 02 IJ 1234', price: 3500, priceUnit: 'per day', rating: 4.9, rides: 876, languages: ['mr', 'hi', 'en', 'gu'], available: true, location: 'Mumbai', type: 'driver' },
+      { id: 7, name: 'Lakshmi Devi', photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop', vehicle: 'Honda Amaze', vehicleType: 'Compact Sedan', plateNumber: 'AP 19 KL 5678', price: 1400, priceUnit: 'per day', rating: 4.3, rides: 1654, languages: ['te', 'en'], available: true, location: 'Vijayawada', type: 'driver' },
+      { id: 8, name: 'Arjun Nair', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop', vehicle: 'Kia Seltos', vehicleType: 'Compact SUV', plateNumber: 'KL 07 MN 9012', price: 1900, priceUnit: 'per day', rating: 4.5, rides: 987, languages: ['ml', 'en', 'ta', 'hi'], available: true, location: 'Bengaluru', type: 'driver' }
+    ];
+
+    const MANAGER_TEAMS = {
+      hotel: { name: 'Hotel Staff', members: [
+        { id: 1, name: 'Reception Team', languages: ['en', 'hi', 'te'], memberCount: 4 },
+        { id: 2, name: 'Housekeeping', languages: ['te', 'hi'], memberCount: 6 },
+        { id: 3, name: 'Restaurant Staff', languages: ['en', 'hi', 'te', 'ur'], memberCount: 5 },
+        { id: 4, name: 'Concierge', languages: ['en', 'hi', 'te', 'kn'], memberCount: 2 }
+      ]},
+      transport: { name: 'Driver Fleet', members: [
+        { id: 1, name: 'Morning Shift Drivers', languages: ['te', 'en', 'hi'], memberCount: 8 },
+        { id: 2, name: 'Evening Shift Drivers', languages: ['te', 'en', 'ur'], memberCount: 6 },
+        { id: 3, name: 'Night Shift Drivers', languages: ['hi', 'en', 'kn'], memberCount: 4 }
+      ]}
+    };
+
+    const MOTIVATIONAL_QUOTES = [
+      '"Language is the road map of a culture. It tells you where its people come from and where they are going." — Rita Mae Brown',
+      '"If you talk to a man in a language he understands, that goes to his head. If you talk to him in his own language, that goes to his heart." — Nelson Mandela',
+      '"To have another language is to possess a second soul." — Charlemagne',
+      '"Language is the blood of the soul into which thoughts run and out of which they grow." — Oliver Wendell Holmes'
+    ];
+
+    const ROLE_DETAILS = {
+      customer: { title: 'Customer', icon: '✈️', description: 'Book hotels & rides with language-matched providers', features: ['Find hotels with staff speaking your language', 'Book rides with drivers you can communicate with', 'Stress-free travel across India'] },
+      'hotel-provider': { title: 'Hotel Provider', icon: '🏨', description: 'List your hotel and attract more guests', features: ['Showcase staff languages', 'Get matched with compatible guests', 'Increase bookings & satisfaction'] },
+      'transport-provider': { title: 'Transport Provider', icon: '🚗', description: 'Register as a driver and get more rides', features: ['List languages you speak', 'Connect with riders who prefer your language', 'Better ratings & more trips'] },
+      manager: { title: 'Manager', icon: '👔', description: "Manage your team's language capabilities", features: ['Assign languages to team members', 'Optimize language coverage', 'Ensure guest satisfaction'] }
+    };
+
+    const roleConfig = {
+      'customer': { title: 'How should we address you?', subtitle: "Select the languages you speak — we'll match you with hotels and drivers who speak them!", buttonText: 'Start Exploring', icon: '✈️' },
+      'hotel-provider': { title: 'List Your Hotel', subtitle: 'Select all languages your hotel staff can communicate in. Guests will find you based on language match.', buttonText: 'Continue to Dashboard', icon: '🏨' },
+      'transport-provider': { title: 'Register as Driver', subtitle: 'Select all languages you can communicate in. Riders will find you based on language match.', buttonText: 'Continue to Dashboard', icon: '🚗' },
+      'manager': { title: 'Team Language Profile', subtitle: 'Select languages spoken by your team members. This helps match guests with the right staff.', buttonText: 'Continue to Dashboard', icon: '👔' }
+    };
+
+    window.toggleManagerLang = function(code) {
+      if (!editingManagerMember) return;
+      const idx = editingManagerMember.languages.indexOf(code);
+      if (idx >= 0) {
+        editingManagerMember.languages.splice(idx, 1);
+      } else {
+        editingManagerMember.languages.push(code);
+      }
+      render();
+    };
+
+    // =============================================
+    // HELPERS
+    // =============================================
+    function getLangName(code) {
+      const lang = AVAILABLE_LANGUAGES.find(l => l.code === code);
+      return lang ? lang.nativeName : code;
+    }
+
+    function getLangEnglish(code) {
+      const lang = AVAILABLE_LANGUAGES.find(l => l.code === code);
+      return lang ? lang.name : code;
+    }
+
+    function calculateMatchScore(userLangs, providerLangs) {
+      if (!userLangs.length || !providerLangs.length) return 0;
+      const matched = userLangs.filter(l => providerLangs.includes(l));
+      return (matched.length / Math.max(userLangs.length, providerLangs.length)) * 100;
+    }
+
+    function filterByLanguage(items, userLangs, type) {
+      const langKey = type === 'hotel' ? 'staffLanguages' : 'languages';
+      return items.map(item => ({
+        ...item,
+        matchScore: calculateMatchScore(userLangs, item[langKey]),
+        matchedLanguages: userLangs.filter(l => item[langKey].includes(l))
+      })).sort((a, b) => b.matchScore - a.matchScore);
+    }
+
+    function esc(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // =============================================
+    // STATE
+    // =============================================
+    let appState = {
+      currentPage: 'login',
+      userRole: null,
+      userName: '',
+      userLanguages: [],
+      bookings: [],
+      providerLanguages: [],
+      managerTeamLanguages: {},
+      lastBooking: null
+    };
+
+    let selectedHotelDetail = null;
+    let selectedDriverDetail = null;
+    let hotelSortBy = 'match';
+    let hotelFilterCity = 'all';
+    let driverSortBy = 'match';
+    let driverFilterCity = 'all';
+    let showHotelDetail = false;
+    let showDriverDetail = false;
+    let showLanguageEditor = false;
+    let editingProviderLangs = [];
+    let editingManagerMember = null;
+
+    function updateState(updates) {
+      appState = { ...appState, ...updates };
+      render();
+    }
+
+    // =============================================
+    // RENDER ENGINE
+    // =============================================
+    function render() {
+      const root = document.getElementById('root');
+      const showNav = appState.currentPage !== 'login';
+      root.innerHTML = `
+        <div class="app">
+          ${showNav ? renderNavbar() : ''}
+          <main class="main-content">
+            ${renderPage()}
+          </main>
+        </div>
+      `;
+      if (showNav) attachNavEvents();
+      attachPageEvents();
+    }
+
+    function renderNavbar() {
+      const langBadges = appState.userLanguages.map(code =>
+        `<span class="lang-badge-sm">${esc(getLangName(code))}</span>`
+      ).join('');
+
+      return `
+        <nav class="navbar">
+          <div class="navbar-inner">
+            <div class="nav-brand" data-action="home">
+              <span class="nav-logo">🌐</span>
+              <span class="nav-title">SpeakEasy Travel</span>
+            </div>
+            <div class="nav-right">
+              <span class="nav-user">
+                👤 ${esc(appState.userName)}
+                ${appState.userLanguages.length > 0 ? `<span class="nav-languages">${langBadges}</span>` : ''}
+              </span>
+              <button class="logout-btn" data-action="logout">Logout</button>
+            </div>
+          </div>
+        </nav>
+      `;
+    }
+
+    function attachNavEvents() {
+      const brand = document.querySelector('[data-action="home"]');
+      if (brand) brand.addEventListener('click', navigateHome);
+
+      const logoutBtn = document.querySelector('[data-action="logout"]');
+      if (logoutBtn) logoutBtn.addEventListener('click', () => {
+        appState = {
+          currentPage: 'login', userRole: null, userName: '',
+          userLanguages: [], bookings: [], providerLanguages: [],
+          managerTeamLanguages: {}, lastBooking: null
+        };
+        selectedHotelDetail = null;
+        selectedDriverDetail = null;
+        showHotelDetail = false;
+        showDriverDetail = false;
+        showLanguageEditor = false;
+      editingManagerMember = null;
+      render();
+      });
+    }
+
+    function navigateHome() {
+      const role = appState.userRole;
+      if (role === 'customer') updateState({ currentPage: 'customer-dashboard' });
+      else if (role === 'hotel-provider' || role === 'transport-provider') updateState({ currentPage: 'provider-dashboard' });
+      else if (role === 'manager') updateState({ currentPage: 'manager-dashboard' });
+    }
+
+    // =============================================
+    // PAGE RENDERERS
+    // =============================================
+    function renderPage() {
+      switch (appState.currentPage) {
+        case 'login': return renderLoginPage();
+        case 'language-selection': return renderLanguageSelector();
+        case 'customer-dashboard': return renderCustomerDashboard();
+        case 'hotel-booking': return showHotelDetail && selectedHotelDetail ? renderHotelDetail() : renderHotelBooking();
+        case 'ride-booking': return showDriverDetail && selectedDriverDetail ? renderDriverDetail() : renderRideBooking();
+        case 'provider-dashboard': return renderProviderDashboard();
+        case 'manager-dashboard': return renderManagerDashboard();
+        case 'booking-confirmation': return renderBookingConfirmation();
+        default: return renderLoginPage();
+      }
+    }
+
+    // ----- LOGIN -----
+    function renderLoginPage() {
+      const quote = MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)];
+      const roleCards = Object.entries(ROLE_DETAILS).map(([key, role]) => `
+        <button class="role-card" data-role="${key}">
+          <span class="role-icon">${role.icon}</span>
+          <span class="role-name">${role.title}</span>
+          <span class="role-desc">${role.description}</span>
+          <ul class="role-features">
+            ${role.features.map(f => `<li>${f}</li>`).join('')}
+          </ul>
+          <div class="role-select-hint">Select →</div>
+        </button>
+      `).join('');
+
+      return `
+        <div class="login-page">
+          <div class="login-bg-animation">
+            <div class="floating-icon" style="top:10%;left:5%">🌐</div>
+            <div class="floating-icon" style="top:20%;right:10%">🏨</div>
+            <div class="floating-icon" style="bottom:30%;left:15%">🚗</div>
+            <div class="floating-icon" style="bottom:15%;right:5%">🗣️</div>
+            <div class="floating-icon" style="top:50%;left:5%">🆎</div>
+            <div class="floating-icon" style="top:40%;right:5%">🌍</div>
+          </div>
+          <div class="login-container">
+            <div class="login-header">
+              <div class="logo-container"><span class="logo-icon">🌐</span></div>
+              <h1 class="app-title">SpeakEasy Travel</h1>
+              <p class="app-tagline">Break Language Barriers, Travel Freely</p>
+              <p class="app-quote">${esc(quote)}</p>
+            </div>
+            <div id="login-form-area">
+              <h2 class="role-title">I am a...</h2>
+              <div class="role-grid">${roleCards}</div>
+            </div>
+            <div class="login-footer">
+              <p>🌐 SpeakEasy Travel — Removing language barriers, one booking at a time</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ----- LANGUAGE SELECTOR -----
+    function renderLanguageSelector() {
+      const config = roleConfig[appState.userRole] || roleConfig['customer'];
+      const langOptions = AVAILABLE_LANGUAGES.map(lang => {
+        const sel = appState.userLanguages.includes(lang.code);
+        return `
+          <button class="lang-option ${sel ? 'selected' : ''}" data-lang="${lang.code}">
+            <span class="lang-native">${lang.nativeName}</span>
+            <span class="lang-name">${lang.name}</span>
+            ${sel ? '<span class="lang-check">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      const selectedPreview = appState.userLanguages.length > 0 ? `
+        <div class="selected-languages-preview">
+          <span class="selected-label">Selected: </span>
+          ${appState.userLanguages.map(code => `
+            <span class="selected-lang-tag">
+              ${esc(getLangName(code))}
+              <button class="remove-lang" data-remove="${code}">×</button>
+            </span>
+          `).join('')}
+        </div>
+      ` : '';
+
+      return `
+        <div class="page-container language-page">
+          <div class="language-card">
+            <div class="language-header">
+              <span class="language-icon">${config.icon}</span>
+              <h1 class="language-title">Welcome, ${esc(appState.userName)}!</h1>
+              <p class="language-subtitle">${config.title}</p>
+              <p class="language-desc">${config.subtitle}</p>
+            </div>
+            <div class="language-grid">${langOptions}</div>
+            ${selectedPreview}
+            <button class="continue-btn ${appState.userLanguages.length === 0 ? 'disabled' : ''}" data-action="continue-langs" ${appState.userLanguages.length === 0 ? 'disabled' : ''}>
+              ${config.buttonText} →
+            </button>
+            ${appState.userLanguages.length === 0 ? '<p class="hint-text">Please select at least one language to continue</p>' : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // ----- CUSTOMER DASHBOARD -----
+    function renderCustomerDashboard() {
+      const userLangNames = appState.userLanguages.map(code => getLangName(code)).join(', ');
+
+      const recentBookings = appState.bookings.length > 0 ? `
+        <div class="recent-bookings">
+          <h2 class="section-title">Your Recent Bookings</h2>
+          <div class="bookings-list">
+            ${appState.bookings.slice(-3).reverse().map(b => `
+              <div class="booking-history-card">
+                <div class="booking-history-icon">${b.type === 'hotel' ? '🏨' : '🚗'}</div>
+                <div class="booking-history-details">
+                  <h3>${esc(b.name)}</h3>
+                  <p class="booking-history-date">${b.date || new Date().toLocaleDateString()}</p>
+                  ${b.matchedLanguages && b.matchedLanguages.length > 0 ? `
+                    <div class="booking-languages">
+                      <span class="match-label">Language Match: </span>
+                      ${b.matchedLanguages.map(l => `<span class="matched-lang-tag">${esc(getLangName(l))}</span>`).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+                <div class="booking-history-price">₹${(b.price || 0).toLocaleString()}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="dashboard-page">
+          <div class="welcome-section">
+            <h1 class="welcome-title">Namaste, ${esc(appState.userName)}! <span class="welcome-emoji">🙏</span></h1>
+            <p class="welcome-subtitle">
+              You speak: ${esc(userLangNames)}
+              <span class="language-count-badge">${appState.userLanguages.length} languages</span>
+            </p>
+          </div>
+          <div class="action-cards">
+            <div class="action-card hotel-card" data-action="goto-hotels">
+              <div class="action-card-bg"><span class="action-card-icon">🏨</span></div>
+              <div class="action-card-content">
+                <h2>Book a Hotel</h2>
+                <p>Find hotels with staff who speak your language</p>
+                <div class="action-card-features">
+                  <span>✓ Language-matched rooms</span>
+                  <span>✓ Verified staff languages</span>
+                  <span>✓ Stress-free check-in</span>
+                </div>
+                <div class="action-card-btn">Browse Hotels →</div>
+              </div>
+            </div>
+            <div class="action-card ride-card" data-action="goto-rides">
+              <div class="action-card-bg"><span class="action-card-icon">🚗</span></div>
+              <div class="action-card-content">
+                <h2>Book a Ride</h2>
+                <p>Find drivers who speak your language</p>
+                <div class="action-card-features">
+                  <span>✓ Language-matched drivers</span>
+                  <span>✓ Clear communication</span>
+                  <span>✓ Safe & comfortable rides</span>
+                </div>
+                <div class="action-card-btn">Browse Rides →</div>
+              </div>
+            </div>
+          </div>
+          ${recentBookings}
+          <div class="language-info-banner">
+            <div class="banner-icon">💡</div>
+            <div class="banner-content">
+              <h3>How Language Matching Works</h3>
+              <p>We match you with hotels and drivers who speak the languages you know. You'll see a match score for each option, so you can choose the best fit for comfortable communication.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ----- HOTEL BOOKING -----
+    function renderHotelBooking() {
+      let hotels = filterByLanguage(HOTELS, appState.userLanguages, 'hotel');
+      if (hotelFilterCity !== 'all') hotels = hotels.filter(h => h.location === hotelFilterCity);
+      if (hotelSortBy === 'price-low') hotels.sort((a, b) => a.price - b.price);
+      else if (hotelSortBy === 'price-high') hotels.sort((a, b) => b.price - a.price);
+      else if (hotelSortBy === 'rating') hotels.sort((a, b) => b.rating - a.rating);
+
+      const cities = [...new Set(HOTELS.map(h => h.location))];
+
+      const hotelCards = hotels.map(hotel => `
+        <div class="result-card" data-hotel-id="${hotel.id}">
+          <div class="result-card-image" style="background-image:url(${hotel.image})">
+            <div class="match-badge">${Math.round(hotel.matchScore)}% Match</div>
+            <div class="price-badge">₹${hotel.price.toLocaleString()}<span>/night</span></div>
+          </div>
+          <div class="result-card-body">
+            <h3>${esc(hotel.name)}</h3>
+            <p class="result-location">📍 ${hotel.location}</p>
+            <div class="result-rating">⭐ ${hotel.rating} <span class="review-count">(${hotel.reviews} reviews)</span></div>
+            <div class="result-languages">
+              ${hotel.staffLanguages.map(l => `<span class="result-lang ${appState.userLanguages.includes(l) ? 'active' : ''}">${esc(getLangName(l))}</span>`).join('')}
+            </div>
+            ${hotel.matchedLanguages.length > 0 ? `
+              <div class="match-indicator"><span class="match-dot"></span> Staff speaks ${hotel.matchedLanguages.map(l => esc(getLangName(l))).join(', ')}</div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="booking-page">
+          <div class="booking-header">
+            <button class="back-btn" data-action="back-dashboard">← Dashboard</button>
+            <h1>🏨 Find Your Perfect Hotel</h1>
+          </div>
+          <div class="booking-controls">
+            <div class="filter-group">
+              <label>City</label>
+              <select id="hotel-city-filter">
+                <option value="all" ${hotelFilterCity === 'all' ? 'selected' : ''}>All Cities</option>
+                ${cities.map(c => `<option value="${c}" ${hotelFilterCity === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Sort by</label>
+              <select id="hotel-sort">
+                <option value="match" ${hotelSortBy === 'match' ? 'selected' : ''}>Best Language Match</option>
+                <option value="price-low" ${hotelSortBy === 'price-low' ? 'selected' : ''}>Price: Low to High</option>
+                <option value="price-high" ${hotelSortBy === 'price-high' ? 'selected' : ''}>Price: High to Low</option>
+                <option value="rating" ${hotelSortBy === 'rating' ? 'selected' : ''}>Highest Rated</option>
+              </select>
+            </div>
+          </div>
+          <div class="results-info">
+            Found <strong>${hotels.length}</strong> hotels with language matching
+            ${appState.userLanguages.length > 0 ? `<span class="your-langs"> — Your languages: ${appState.userLanguages.map(l => esc(getLangName(l))).join(', ')}</span>` : ''}
+          </div>
+          ${hotels.length > 0 ? `<div class="results-grid">${hotelCards}</div>` : `
+            <div class="no-results">
+              <span class="no-results-icon">🔍</span>
+              <h3>No hotels found</h3>
+              <p>Try changing your filters or selecting more languages</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderHotelDetail() {
+      const h = selectedHotelDetail;
+      return `
+        <div class="booking-detail-page">
+          <button class="back-btn" data-action="back-hotel-list">← Back to results</button>
+          <div class="hotel-detail-card">
+            <div class="hotel-detail-image" style="background-image:url(${h.image})">
+              <div class="hotel-detail-overlay">
+                <h1>${esc(h.name)}</h1>
+                <p class="hotel-detail-location">📍 ${h.location}</p>
+              </div>
+            </div>
+            <div class="hotel-detail-body">
+              <div class="detail-stats">
+                <div class="stat"><span class="stat-value">₹${h.price.toLocaleString()}</span><span class="stat-label">per night</span></div>
+                <div class="stat"><span class="stat-value">⭐ ${h.rating}</span><span class="stat-label">${h.reviews} reviews</span></div>
+                <div class="stat"><span class="stat-value">${Math.round(h.matchScore)}%</span><span class="stat-label">language match</span></div>
+              </div>
+              <div class="detail-section">
+                <h3>Staff Languages</h3>
+                <div class="detail-languages">
+                  ${h.staffLanguages.map(l => `<span class="detail-lang-tag ${appState.userLanguages.includes(l) ? 'match' : ''}">${esc(getLangName(l))}${appState.userLanguages.includes(l) ? ' ✓' : ''}</span>`).join('')}
+                </div>
+              </div>
+              <div class="detail-section">
+                <h3>Amenities</h3>
+                <div class="amenities-grid">${h.amenities.map(a => `<span class="amenity-tag">✓ ${a}</span>`).join('')}</div>
+              </div>
+              <div class="detail-section">
+                <h3>Available Room Types</h3>
+                <div class="room-types">${h.rooms.map(r => `<div class="room-type">${r}</div>`).join('')}</div>
+              </div>
+              <button class="book-now-btn large" data-action="book-hotel">Book Now — ₹${h.price.toLocaleString()}/night</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ----- RIDE BOOKING -----
+    function renderRideBooking() {
+      let drivers = filterByLanguage(DRIVERS, appState.userLanguages, 'driver');
+      if (driverFilterCity !== 'all') drivers = drivers.filter(d => d.location === driverFilterCity);
+      if (driverSortBy === 'price-low') drivers.sort((a, b) => a.price - b.price);
+      else if (driverSortBy === 'price-high') drivers.sort((a, b) => b.price - a.price);
+      else if (driverSortBy === 'rating') drivers.sort((a, b) => b.rating - a.rating);
+
+      const cities = [...new Set(DRIVERS.map(d => d.location))];
+
+      const driverCards = drivers.map(d => `
+        <div class="driver-card" data-driver-id="${d.id}">
+          <div class="driver-card-left">
+            <img src="${d.photo}" alt="${esc(d.name)}" class="driver-photo" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23ddd%22/><text x=%2250%22 y=%2260%22 text-anchor=%22middle%22 font-size=%2230%22>${d.name[0]}</text></svg>'">
+            <div class="availability-dot ${d.available ? 'available' : ''}"></div>
+          </div>
+          <div class="driver-card-center">
+            <h3>${esc(d.name)}</h3>
+            <p class="driver-vehicle">🚗 ${d.vehicle} · ${d.vehicleType}</p>
+            <p class="driver-rating">⭐ ${d.rating} · ${d.rides.toLocaleString()} rides</p>
+            <div class="driver-languages">
+              ${d.languages.map(l => `<span class="driver-lang ${appState.userLanguages.includes(l) ? 'active' : ''}">${esc(getLangName(l))}</span>`).join('')}
+            </div>
+          </div>
+          <div class="driver-card-right">
+            <div class="driver-price">₹${d.price.toLocaleString()}</div>
+            <div class="driver-price-unit">${d.priceUnit}</div>
+            <div class="driver-match">${Math.round(d.matchScore)}%</div>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="booking-page">
+          <div class="booking-header">
+            <button class="back-btn" data-action="back-dashboard">← Dashboard</button>
+            <h1>🚗 Book a Ride</h1>
+          </div>
+          <div class="uber-map-placeholder">
+            <div class="map-content">
+              <span class="map-icon">🗺️</span>
+              <p>Interactive Map</p>
+              <span class="map-subtext">Select a driver below to see their location</span>
+            </div>
+          </div>
+          <div class="booking-controls">
+            <div class="filter-group">
+              <label>City</label>
+              <select id="driver-city-filter">
+                <option value="all" ${driverFilterCity === 'all' ? 'selected' : ''}>All Cities</option>
+                ${cities.map(c => `<option value="${c}" ${driverFilterCity === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Sort by</label>
+              <select id="driver-sort">
+                <option value="match" ${driverSortBy === 'match' ? 'selected' : ''}>Best Language Match</option>
+                <option value="price-low" ${driverSortBy === 'price-low' ? 'selected' : ''}>Price: Low to High</option>
+                <option value="price-high" ${driverSortBy === 'price-high' ? 'selected' : ''}>Price: High to Low</option>
+                <option value="rating" ${driverSortBy === 'rating' ? 'selected' : ''}>Highest Rated</option>
+              </select>
+            </div>
+          </div>
+          <div class="results-info">
+            Found <strong>${drivers.length}</strong> available drivers
+            ${appState.userLanguages.length > 0 ? `<span class="your-langs"> — Your languages: ${appState.userLanguages.map(l => esc(getLangName(l))).join(', ')}</span>` : ''}
+          </div>
+          ${drivers.length > 0 ? `<div class="driver-list">${driverCards}</div>` : `
+            <div class="no-results">
+              <span class="no-results-icon">🔍</span>
+              <h3>No drivers found</h3>
+              <p>Try changing your filters or selecting more languages</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderDriverDetail() {
+      const d = selectedDriverDetail;
+      return `
+        <div class="booking-detail-page">
+          <button class="back-btn" data-action="back-driver-list">← Back to results</button>
+          <div class="driver-detail-card">
+            <div class="driver-detail-header">
+              <img src="${d.photo}" alt="${esc(d.name)}" class="driver-detail-photo" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23ddd%22/><text x=%2250%22 y=%2260%22 text-anchor=%22middle%22 font-size=%2230%22>${d.name[0]}</text></svg>'">
+              <div class="driver-detail-info">
+                <h1>${esc(d.name)}</h1>
+                <p class="driver-detail-vehicle">🚗 ${d.vehicle} (${d.vehicleType})</p>
+                <p class="driver-detail-plate">${d.plateNumber}</p>
+              </div>
+            </div>
+            <div class="detail-stats">
+              <div class="stat"><span class="stat-value">₹${d.price.toLocaleString()}</span><span class="stat-label">${d.priceUnit}</span></div>
+              <div class="stat"><span class="stat-value">⭐ ${d.rating}</span><span class="stat-label">${d.rides} rides</span></div>
+              <div class="stat"><span class="stat-value">${Math.round(d.matchScore)}%</span><span class="stat-label">language match</span></div>
+            </div>
+            <div class="detail-section">
+              <h3>Languages Spoken</h3>
+              <div class="detail-languages">
+                ${d.languages.map(l => `<span class="detail-lang-tag ${appState.userLanguages.includes(l) ? 'match' : ''}">${esc(getLangName(l))}${appState.userLanguages.includes(l) ? ' ✓' : ''}</span>`).join('')}
+              </div>
+            </div>
+            <div class="detail-section">
+              <h3>Location</h3>
+              <p>📍 ${d.location}</p>
+            </div>
+            <div class="detail-section">
+              <h3>Why this is a great match</h3>
+              <div class="match-points">
+                ${d.matchedLanguages.length > 0 ? `<p>✓ You both speak: ${d.matchedLanguages.map(l => esc(getLangName(l))).join(', ')}</p>` : ''}
+                <p>✓ ${d.rating} ⭐ driver rating</p>
+                <p>✓ ${d.rides.toLocaleString()} rides completed</p>
+                <p>✓ ${d.vehicleType} — perfect for your needs</p>
+              </div>
+            </div>
+            <button class="book-now-btn large uber-style" data-action="book-driver">🚗 Book Ride — ₹${d.price.toLocaleString()}/${d.priceUnit}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ----- PROVIDER DASHBOARD -----
+    function renderProviderDashboard() {
+      const isHotel = appState.userRole === 'hotel-provider';
+      const bookings = appState.bookings.filter(b => b.type === (isHotel ? 'hotel' : 'ride'));
+
+      const langTags = appState.providerLanguages.map(l =>
+        `<span class="provider-lang-tag">${esc(getLangName(l))}</span>`
+      ).join('');
+
+      const bookingRows = bookings.length > 0 ? bookings.map(b => `
+        <div class="booking-row">
+          <div class="booking-row-info">
+            <span class="booking-row-name">${esc(b.name)}</span>
+            ${b.matchedLanguages && b.matchedLanguages.length > 0 ? '<span class="booking-row-match">Language Match ✓</span>' : ''}
+          </div>
+          <span class="booking-row-price">₹${(b.price || 0).toLocaleString()}</span>
+        </div>
+      `).join('') : '';
+
+      return `
+        <div class="dashboard-page provider-dashboard">
+          <div class="welcome-section">
+            <h1 class="welcome-title">${isHotel ? '🏨' : '🚗'} Welcome, ${esc(appState.userName)}!</h1>
+            <p class="welcome-subtitle">${isHotel ? 'Hotel Provider Dashboard' : 'Transport Provider Dashboard'}</p>
+          </div>
+          <div class="dashboard-grid">
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h2>🗣️ Your Languages</h2>
+                <button class="edit-btn" data-action="edit-provider-langs">Edit</button>
+              </div>
+              <div class="card-body">
+                <p class="card-desc">These are the languages you (or your staff) can communicate in. Customers filter by language match.</p>
+                <div class="provider-lang-list">${langTags || '<p class="no-langs-msg">No languages selected yet. Click Edit to add languages.</p>'}</div>
+              </div>
+            </div>
+            <div class="dashboard-card">
+              <div class="card-header"><h2>📊 Overview</h2></div>
+              <div class="stats-grid">
+                <div class="stat-item"><span class="stat-number">${bookings.length}</span><span class="stat-desc">Total Bookings</span></div>
+                <div class="stat-item"><span class="stat-number">${appState.providerLanguages.length}</span><span class="stat-desc">Languages</span></div>
+                <div class="stat-item"><span class="stat-number">${bookings.filter(b => b.matchedLanguages?.length > 0).length}</span><span class="stat-desc">Language-Matched</span></div>
+                <div class="stat-item"><span class="stat-number">⭐ 4.5</span><span class="stat-desc">Avg Rating</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="dashboard-card">
+            <div class="card-header"><h2>📋 Recent Bookings</h2></div>
+            <div class="card-body">
+              ${bookings.length === 0 ? `
+                <div class="empty-state"><span class="empty-icon">📭</span><p>No bookings yet. Customers will find you when they search for your languages!</p></div>
+              ` : `<div class="bookings-table">${bookingRows}</div>`}
+            </div>
+          </div>
+          <div class="dashboard-card">
+            <div class="card-header"><h2>💡 Tips to Get More Bookings</h2></div>
+            <div class="tips-list">
+              <div class="tip-item"><span class="tip-icon">🌐</span><p>Add more languages to reach a wider audience</p></div>
+              <div class="tip-item"><span class="tip-icon">⭐</span><p>Maintain high ratings for better visibility</p></div>
+              <div class="tip-item"><span class="tip-icon">📸</span><p>Update your photos to attract more customers</p></div>
+            </div>
+          </div>
+          ${showLanguageEditor ? renderLanguageEditorModal() : ''}
+        </div>
+      `;
+    }
+
+    function renderLanguageEditorModal() {
+      const langButtons = AVAILABLE_LANGUAGES.map(lang => {
+        const sel = editingProviderLangs.includes(lang.code);
+        return `
+          <button class="lang-option ${sel ? 'selected' : ''}" data-editor-lang="${lang.code}">
+            <span class="lang-native">${lang.nativeName}</span>
+            <span class="lang-name">${lang.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="modal-overlay" data-action="close-editor-overlay">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+              <h2>Edit Your Languages</h2>
+              <button class="modal-close" data-action="close-editor">×</button>
+            </div>
+            <p class="modal-desc">Select all languages that you (or your team) can communicate in.</p>
+            <div class="language-grid-editor">${langButtons}</div>
+            <div class="modal-actions">
+              <button class="cancel-btn" data-action="close-editor">Cancel</button>
+              <button class="save-btn ${editingProviderLangs.length === 0 ? 'disabled' : ''}" data-action="save-provider-langs" ${editingProviderLangs.length === 0 ? 'disabled' : ''}>Save Languages</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ----- MANAGER DASHBOARD -----
+    function renderManagerDashboard() {
+      const teams = MANAGER_TEAMS;
+
+      // calculate coverage
+      const allLangs = new Set();
+      Object.values(teams).forEach(team => team.members.forEach(m => m.languages.forEach(l => allLangs.add(l))));
+      const totalTeams = Object.values(teams).reduce((s, team) => s + team.members.length, 0);
+
+      const languageCoverage = Array.from(allLangs).map(code => {
+        const count = Object.values(teams).reduce((sum, t) => sum + t.members.filter(m => m.languages.includes(code)).length, 0);
+        return { code, name: getLangName(code), count, percentage: totalTeams > 0 ? (count / totalTeams) * 100 : 0 };
+      }).sort((a, b) => b.count - a.count);
+
+      const coverageBars = languageCoverage.map(lc => `
+        <div class="coverage-item">
+          <div class="coverage-header">
+            <span class="coverage-lang">${lc.name}</span>
+            <span class="coverage-count">${lc.count} team members</span>
+          </div>
+          <div class="coverage-bar-bg"><div class="coverage-bar-fill" style="width:${Math.min(lc.percentage, 100)}%"></div></div>
+        </div>
+      `).join('');
+
+      const uncovered = languageCoverage.filter(lc => lc.count === 0);
+
+      const teamCards = Object.entries(teams).map(([teamKey, team]) => `
+        <div class="dashboard-card team-card">
+          <div class="card-header">
+            <h2>👥 ${team.name}</h2>
+            <span class="team-count">${team.members.length} groups</span>
+          </div>
+          <div class="team-members">
+            ${team.members.map(m => `
+              <div class="team-member-card">
+                <div class="team-member-header">
+                  <h3>${m.name}</h3>
+                  <span class="member-count">${m.memberCount} people</span>
+                </div>
+                <div class="team-member-languages">
+                  ${m.languages.map(l => `<span class="team-lang-tag">${esc(getLangName(l))}</span>`).join('')}
+                </div>
+                <button class="edit-member-btn" data-edit-member="${teamKey}:${m.id}">Edit Languages</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const coveredCount = languageCoverage.filter(lc => lc.count > 0).length;
+      const coverageScore = Math.round((coveredCount / AVAILABLE_LANGUAGES.length) * 100);
+
+      return `
+        <div class="dashboard-page manager-dashboard">
+          <div class="welcome-section">
+            <h1 class="welcome-title">👔 Manager Dashboard</h1>
+            <p class="welcome-subtitle">Welcome, ${esc(appState.userName)}! Manage your team's language capabilities</p>
+          </div>
+          <div class="dashboard-grid">
+            <div class="dashboard-card">
+              <div class="card-header"><h2>🌐 Language Coverage Overview</h2></div>
+              <div class="coverage-list">${coverageBars}</div>
+            </div>
+            <div class="dashboard-card">
+              <div class="card-header"><h2>📊 Key Insights</h2></div>
+              <div class="insights-list">
+                <div class="insight-item"><span class="insight-icon">✅</span><div><strong>Top Language:</strong> ${languageCoverage[0]?.name || 'N/A'}</div></div>
+                <div class="insight-item"><span class="insight-icon">⚠️</span><div><strong>Coverage Gap:</strong> ${uncovered.length} languages not covered</div></div>
+                <div class="insight-item"><span class="insight-icon">💡</span><div><strong>Suggestion:</strong> Add more team members who speak ${uncovered.slice(0, 3).map(lc => lc.name).join(', ') || 'all languages'}</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="teams-section">${teamCards}</div>
+          <div class="dashboard-card achievements-card">
+            <div class="card-header"><h2>🏆 Language Inclusivity Score</h2></div>
+            <div class="achievement-content">
+              <div class="score-circle"><span class="score-number">${coverageScore}%</span><span class="score-label">Coverage</span></div>
+              <div class="achievement-details">
+                <p>Your team covers <strong>${coveredCount}</strong> out of <strong>${AVAILABLE_LANGUAGES.length}</strong> languages.</p>
+                <p>Target: Cover all major Indian languages to maximize guest satisfaction.</p>
+                <div class="target-progress">
+                  ${AVAILABLE_LANGUAGES.map(l => {
+                    const c = languageCoverage.find(lc => lc.code === l.code)?.count > 0;
+                    return `<span class="target-dot ${c ? 'covered' : ''}" title="${l.nativeName}: ${c ? 'Covered' : 'Not covered'}">${l.nativeName}</span>`;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+          ${editingManagerMember ? renderManagerEditorModal() : ''}
+        </div>
+      `;
+    }
+
+    function renderManagerEditorModal() {
+      const m = editingManagerMember;
+      const langButtons = AVAILABLE_LANGUAGES.map(lang => {
+        const sel = m.languages.includes(lang.code);
+        return `
+          <button class="lang-option ${sel ? 'selected' : ''}" onclick="toggleManagerLang('${lang.code}')">
+            <span class="lang-native">${lang.nativeName}</span>
+            <span class="lang-name">${lang.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="modal-overlay" onclick="closeManagerEditor()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+              <h2>Edit Languages: ${m.memberName}</h2>
+              <button class="modal-close" onclick="closeManagerEditor()">×</button>
+            </div>
+            <p class="modal-desc">Select languages spoken by this team group.</p>
+            <div class="language-grid-editor">${langButtons}</div>
+            <div class="modal-actions">
+              <button class="save-btn" onclick="saveManagerEditor()">Done</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ----- CONFIRMATION -----
+    function renderBookingConfirmation() {
+      const b = appState.lastBooking;
+      if (!b) {
+        return `
+          <div class="confirmation-page">
+            <div class="confirmation-card">
+              <div class="confirmation-icon">❓</div>
+              <h1>No Booking Details</h1>
+              <p>Something went wrong. Please try again.</p>
+              <button class="back-btn" data-action="back-dashboard">← Back to Dashboard</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const isHotel = b.type === 'hotel';
+      const confetti = [...Array(20)].map((_, i) =>
+        `<div class="confetti-piece" style="left:${Math.random()*100}%;animation-delay:${Math.random()*2}s;animation-duration:${2+Math.random()*3}s;background-color:${['#00a651','#1a1a2e','#ffd700','#ff6b6b','#4ecdc4'][i%5]}"></div>`
+      ).join('');
+
+      return `
+        <div class="confirmation-page">
+          <div class="confetti-bg">${confetti}</div>
+          <div class="confirmation-card">
+            <div class="confirmation-success"><span class="success-icon">✅</span></div>
+            <h1 class="confirmation-title">Booking Confirmed!</h1>
+            <p class="confirmation-subtitle">Your ${isHotel ? 'hotel' : 'ride'} has been booked successfully</p>
+            <div class="confirmation-details">
+              ${isHotel ? `
+                <div class="confirmation-image" style="background-image:url(${b.image})"></div>
+                <div class="confirmation-info">
+                  <h2>${esc(b.name)}</h2>
+                  <p>📍 ${b.location}</p>
+                  <div class="confirmation-price">₹${(b.price||0).toLocaleString()}<span>/night</span></div>
+                </div>
+              ` : `
+                <div class="confirmation-driver">
+                  ${b.photo ? `<img src="${b.photo}" alt="${esc(b.name)}" class="confirmation-photo" onerror="this.style.display='none'">` : ''}
+                  <div class="confirmation-info">
+                    <h2>${esc(b.name)}</h2>
+                    <p>🚗 ${b.vehicle || ''}</p>
+                    <p>📍 ${b.location || ''}</p>
+                    <div class="confirmation-price">₹${(b.price||0).toLocaleString()}</div>
+                  </div>
+                </div>
+              `}
+            </div>
+            <div class="confirmation-language-match">
+              <h3>🌐 Language Match</h3>
+              ${b.matchedLanguages && b.matchedLanguages.length > 0 ? `
+                <div class="match-result">
+                  <div class="match-score-big">
+                    <span class="match-score-value">${Math.round(b.matchScore || 0)}%</span>
+                    <span class="match-score-label">Language Match</span>
+                  </div>
+                  <p class="match-description">You can communicate in <strong>${b.matchedLanguages.map(l => esc(getLangName(l))).join(', ')}</strong>! No language barriers here. 🎉</p>
+                </div>
+              ` : `
+                <p class="match-description muted">No language match data available. You can still communicate using common languages or translation tools.</p>
+              `}
+            </div>
+            <div class="confirmation-next-steps">
+              <h3>📋 Next Steps</h3>
+              <ul>
+                <li>✓ Your booking has been sent to the provider</li>
+                <li>📞 They will contact you in your preferred language</li>
+                <li>🗣️ Use the language match to communicate comfortably</li>
+                <li>⭐ After your stay/ride, leave a review!</li>
+              </ul>
+            </div>
+            <div class="confirmation-actions">
+              <button class="secondary-btn" data-action="back-dashboard">← Back to Dashboard</button>
+              <button class="primary-btn" data-action="back-dashboard">Book Another →</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =============================================
+    // EVENT ATTACHMENT
+    // =============================================
+    function attachPageEvents() {
+      switch (appState.currentPage) {
+        case 'login': attachLoginEvents(); break;
+        case 'language-selection': attachLangSelectorEvents(); break;
+        case 'customer-dashboard': attachCustomerDashEvents(); break;
+        case 'hotel-booking': attachHotelBookingEvents(); break;
+        case 'ride-booking': attachRideBookingEvents(); break;
+        case 'provider-dashboard': attachProviderDashEvents(); break;
+        case 'manager-dashboard': attachManagerDashEvents(); break;
+        case 'booking-confirmation': attachConfirmationEvents(); break;
+      }
+    }
+
+    function attachLoginEvents() {
+      document.querySelectorAll('.role-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const role = card.dataset.role;
+          const roleInfo = ROLE_DETAILS[role];
+          const area = document.getElementById('login-form-area');
+          area.innerHTML = `
+            <form class="name-form" id="login-form">
+              <div class="selected-role-display">
+                <span class="selected-role-icon">${roleInfo.icon}</span>
+                <span class="selected-role-name">${roleInfo.title}</span>
+                <button type="button" class="change-role-btn" id="change-role-btn">Change</button>
+              </div>
+              <div class="input-group">
+                <label for="name-input">Your Name</label>
+                <input id="name-input" type="text" placeholder="Enter your name..." maxlength="50" autofocus>
+              </div>
+              <button type="submit" class="submit-btn" id="login-submit-btn">Continue →</button>
+            </form>
+          `;
+          document.getElementById('change-role-btn').addEventListener('click', () => {
+            area.innerHTML = `
+              <h2 class="role-title">I am a...</h2>
+              <div class="role-grid">
+                ${Object.entries(ROLE_DETAILS).map(([k, r]) => `
+                  <button class="role-card" data-role="${k}">
+                    <span class="role-icon">${r.icon}</span>
+                    <span class="role-name">${r.title}</span>
+                    <span class="role-desc">${r.description}</span>
+                    <ul class="role-features">${r.features.map(f => `<li>${f}</li>`).join('')}</ul>
+                    <div class="role-select-hint">Select →</div>
+                  </button>
+                `).join('')}
+              </div>
+            `;
+            attachLoginEvents();
+          });
+          document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name-input').value.trim();
+            if (name) {
+              appState.userRole = role;
+              appState.userName = name;
+              updateState({ currentPage: 'language-selection' });
+            }
+          });
+          const nameInput = document.getElementById('name-input');
+          const submitBtn = document.getElementById('login-submit-btn');
+          if (nameInput) {
+            nameInput.focus();
+            nameInput.addEventListener('input', () => {
+              submitBtn.classList.toggle('disabled', !nameInput.value.trim());
+              submitBtn.disabled = !nameInput.value.trim();
+            });
+          }
+        });
+      });
+    }
+
+    function attachLangSelectorEvents() {
+      document.querySelectorAll('.lang-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const code = btn.dataset.lang;
+          const idx = appState.userLanguages.indexOf(code);
+          if (idx >= 0) appState.userLanguages.splice(idx, 1);
+          else appState.userLanguages.push(code);
+          render();
+        });
+      });
+      document.querySelectorAll('.remove-lang').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const code = btn.dataset.remove;
+          appState.userLanguages = appState.userLanguages.filter(c => c !== code);
+          render();
+        });
+      });
+      const continueBtn = document.querySelector('[data-action="continue-langs"]');
+      if (continueBtn) {
+        continueBtn.addEventListener('click', () => {
+          if (appState.userLanguages.length === 0) return;
+          const role = appState.userRole;
+          if (role === 'customer') updateState({ currentPage: 'customer-dashboard' });
+          else if (role === 'hotel-provider' || role === 'transport-provider') updateState({ currentPage: 'provider-dashboard' });
+          else if (role === 'manager') updateState({ currentPage: 'manager-dashboard' });
+        });
+      }
+    }
+
+    function attachCustomerDashEvents() {
+      const hotelCard = document.querySelector('[data-action="goto-hotels"]');
+      if (hotelCard) hotelCard.addEventListener('click', () => {
+        showHotelDetail = false;
+        selectedHotelDetail = null;
+        hotelFilterCity = 'all';
+        hotelSortBy = 'match';
+        updateState({ currentPage: 'hotel-booking' });
+      });
+      const rideCard = document.querySelector('[data-action="goto-rides"]');
+      if (rideCard) rideCard.addEventListener('click', () => {
+        showDriverDetail = false;
+        selectedDriverDetail = null;
+        driverFilterCity = 'all';
+        driverSortBy = 'match';
+        updateState({ currentPage: 'ride-booking' });
+      });
+    }
+
+    function attachHotelBookingEvents() {
+      const backBtn = document.querySelector('[data-action="back-dashboard"]');
+      if (backBtn) backBtn.addEventListener('click', () => updateState({ currentPage: 'customer-dashboard' }));
+
+      document.querySelectorAll('.result-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = parseInt(card.dataset.hotelId);
+          const hotels = filterByLanguage(HOTELS, appState.userLanguages, 'hotel');
+          selectedHotelDetail = hotels.find(h => h.id === id);
+          showHotelDetail = true;
+          render();
+        });
+      });
+
+      const cityFilter = document.getElementById('hotel-city-filter');
+      if (cityFilter) cityFilter.addEventListener('change', (e) => { hotelFilterCity = e.target.value; render(); });
+
+      const sortFilter = document.getElementById('hotel-sort');
+      if (sortFilter) sortFilter.addEventListener('change', (e) => { hotelSortBy = e.target.value; render(); });
+
+      const backBtn2 = document.querySelector('[data-action="back-hotel-list"]');
+      if (backBtn2) backBtn2.addEventListener('click', () => { showHotelDetail = false; render(); });
+
+      const bookBtn = document.querySelector('[data-action="book-hotel"]');
+      if (bookBtn) bookBtn.addEventListener('click', () => {
+        const h = selectedHotelDetail;
+        if (!h) return;
+        const newBooking = {
+          id: Date.now(), date: new Date().toLocaleDateString(),
+          type: 'hotel', name: h.name, location: h.location,
+          price: h.price, image: h.image,
+          matchedLanguages: h.matchedLanguages, matchScore: h.matchScore
+        };
+        appState.bookings.push(newBooking);
+        appState.lastBooking = newBooking;
+        updateState({ currentPage: 'booking-confirmation' });
+      });
+    }
+
+    function attachRideBookingEvents() {
+      const backBtn = document.querySelector('[data-action="back-dashboard"]');
+      if (backBtn) backBtn.addEventListener('click', () => updateState({ currentPage: 'customer-dashboard' }));
+
+      document.querySelectorAll('.driver-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = parseInt(card.dataset.driverId);
+          const drivers = filterByLanguage(DRIVERS, appState.userLanguages, 'driver');
+          selectedDriverDetail = drivers.find(d => d.id === id);
+          showDriverDetail = true;
+          render();
+        });
+      });
+
+      const cityFilter = document.getElementById('driver-city-filter');
+      if (cityFilter) cityFilter.addEventListener('change', (e) => { driverFilterCity = e.target.value; render(); });
+
+      const sortFilter = document.getElementById('driver-sort');
+      if (sortFilter) sortFilter.addEventListener('change', (e) => { driverSortBy = e.target.value; render(); });
+
+      const backBtn2 = document.querySelector('[data-action="back-driver-list"]');
+      if (backBtn2) backBtn2.addEventListener('click', () => { showDriverDetail = false; render(); });
+
+      const bookBtn = document.querySelector('[data-action="book-driver"]');
+      if (bookBtn) bookBtn.addEventListener('click', () => {
+        const d = selectedDriverDetail;
+        if (!d) return;
+        const newBooking = {
+          id: Date.now(), date: new Date().toLocaleDateString(),
+          type: 'ride', name: d.name, vehicle: d.vehicle,
+          price: d.price, photo: d.photo,
+          matchedLanguages: d.matchedLanguages, matchScore: d.matchScore,
+          location: d.location
+        };
+        appState.bookings.push(newBooking);
+        appState.lastBooking = newBooking;
+        updateState({ currentPage: 'booking-confirmation' });
+      });
+    }
+
+    function attachProviderDashEvents() {
+      const editBtn = document.querySelector('[data-action="edit-provider-langs"]');
+      if (editBtn) editBtn.addEventListener('click', () => {
+        editingProviderLangs = [...appState.providerLanguages];
+        showLanguageEditor = true;
+        render();
+      });
+      if (showLanguageEditor) {
+        document.querySelectorAll('[data-editor-lang]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const code = btn.dataset.editorLang;
+            const idx = editingProviderLangs.indexOf(code);
+            if (idx >= 0) editingProviderLangs.splice(idx, 1);
+            else editingProviderLangs.push(code);
+            render();
+          });
+        });
+        const closeBtns = document.querySelectorAll('[data-action="close-editor"], [data-action="close-editor-overlay"]');
+        closeBtns.forEach(btn => btn.addEventListener('click', () => { showLanguageEditor = false; render(); }));
+        const saveBtn = document.querySelector('[data-action="save-provider-langs"]');
+        if (saveBtn) saveBtn.addEventListener('click', () => {
+          appState.providerLanguages = [...editingProviderLangs];
+          showLanguageEditor = false;
+          render();
+        });
+      }
+    }
+
+    function attachManagerDashEvents() {
+      document.querySelectorAll('[data-edit-member]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.editMember;
+          const [teamKey, memberIdStr] = val.split(':');
+          const memberId = parseInt(memberIdStr);
+          const team = MANAGER_TEAMS[teamKey];
+          const member = team.members.find(m => m.id === memberId);
+          if (member) {
+            editingManagerMember = {
+              teamKey,
+              memberId,
+              memberName: member.name,
+              languages: [...member.languages]
+            };
+            render();
+          }
+        });
+      });
+    }
+
+    function attachConfirmationEvents() {
+      document.querySelectorAll('[data-action="back-dashboard"]').forEach(btn => {
+        btn.addEventListener('click', () => updateState({ currentPage: 'customer-dashboard' }));
+      });
+    }
+
+    // =============================================
+    // GLOBAL FUNCTIONS (for inline onclick)
+    // =============================================
+    window.closeManagerEditor = function() {
+      editingManagerMember = null;
+      render();
+    };
+
+    window.saveManagerEditor = function() {
+      if (!editingManagerMember) return;
+      const { teamKey, memberId, languages } = editingManagerMember;
+      const team = MANAGER_TEAMS[teamKey];
+      const member = team.members.find(m => m.id === memberId);
+      if (member) member.languages = [...languages];
+      editingManagerMember = null;
+      render();
+    };
+
+    // =============================================
+    // INIT
+    // =============================================
+    document.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
